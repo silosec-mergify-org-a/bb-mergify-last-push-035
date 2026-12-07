@@ -45,7 +45,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".bb-hunt/code-scanning/code-scanning-canary.txt",
+                  "uri": ".bb-hunt/code-scanning/BB-IMPACT-CANARY-CORRECTED-20261207.txt",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
