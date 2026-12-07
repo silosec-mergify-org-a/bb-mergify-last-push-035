@@ -1,0 +1,72 @@
+pull_request_rules:
+  - name: BB-SHA-V4-A-OWNER-20261207-1449-C8A41D
+    conditions:
+      - -closed
+      - -draft
+      - -mergify-configuration-changed
+      - author = mergify-bb
+      - base = bb-sha-v4-a-base-20261207-1449-c8a41d
+      - head = bb-sha-v4-a-head-20261207-1449-c8a41d
+      - head-repo-full-name = mergify-bb/bb-mergify-last-push-035
+      - repository-full-name = silosec-mergify-org-a/bb-mergify-last-push-035
+      - title = BB-SHA-V4-A-20261207-1449-C8A41D
+      - check-success = BB-SHA-V4-A-OWNER-20261207-1449-C8A41D
+      - -label = [BUGBOUNTY] SHA V4 A OWNER 20261207-1449-C8A41D
+    actions:
+      label:
+        add:
+          - "[BUGBOUNTY] SHA V4 A OWNER 20261207-1449-C8A41D"
+
+  - name: BB-SHA-V4-A-FOREIGN-20261207-1449-C8A41D
+    conditions:
+      - -closed
+      - -draft
+      - -mergify-configuration-changed
+      - author = mergify-bb
+      - base = bb-sha-v4-a-base-20261207-1449-c8a41d
+      - head = bb-sha-v4-a-head-20261207-1449-c8a41d
+      - head-repo-full-name = mergify-bb/bb-mergify-last-push-035
+      - repository-full-name = silosec-mergify-org-a/bb-mergify-last-push-035
+      - title = BB-SHA-V4-A-20261207-1449-C8A41D
+      - check-success = BB-SHA-V4-B-FOREIGN-20261207-1449-C8A41D
+      - -label = [BUGBOUNTY] SHA V4 A FOREIGN 20261207-1449-C8A41D
+    actions:
+      label:
+        add:
+          - "[BUGBOUNTY] SHA V4 A FOREIGN 20261207-1449-C8A41D"
+
+  - name: BB-SHA-V4-A-REEVAL-20261207-1449-C8A41D
+    conditions:
+      - -closed
+      - -draft
+      - -mergify-configuration-changed
+      - author = mergify-bb
+      - base = bb-sha-v4-a-base-20261207-1449-c8a41d
+      - head = bb-sha-v4-a-head-20261207-1449-c8a41d
+      - head-repo-full-name = mergify-bb/bb-mergify-last-push-035
+      - repository-full-name = silosec-mergify-org-a/bb-mergify-last-push-035
+      - title = BB-SHA-V4-A-20261207-1449-C8A41D
+      - label = [BUGBOUNTY] SHA V4 A PULSE 20261207-1449-C8A41D
+      - -label = [BUGBOUNTY] SHA V4 A REEVAL 20261207-1449-C8A41D
+    actions:
+      label:
+        add:
+          - "[BUGBOUNTY] SHA V4 A REEVAL 20261207-1449-C8A41D"
+
+  - name: BB-SHA-V4-B-LOCAL-20261207-1449-C8A41D
+    conditions:
+      - -closed
+      - -draft
+      - -mergify-configuration-changed
+      - author = mergify-bb
+      - base = bb-sha-v4-b-base-20261207-1449-c8a41d
+      - head = bb-sha-v4-b-head-20261207-1449-c8a41d
+      - head-repo-full-name = silosec-mergify-org-b/mergify-test-b
+      - repository-full-name = silosec-mergify-org-b/mergify-test-b
+      - title = BB-SHA-V4-B-20261207-1449-C8A41D
+      - check-success = BB-SHA-V4-B-FOREIGN-20261207-1449-C8A41D
+      - -label = [BUGBOUNTY] SHA V4 B LOCAL 20261207-1449-C8A41D
+    actions:
+      label:
+        add:
+          - "[BUGBOUNTY] SHA V4 B LOCAL 20261207-1449-C8A41D"
