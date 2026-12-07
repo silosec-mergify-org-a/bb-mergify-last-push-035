@@ -7,19 +7,3 @@ queue_rules:
     batch_size: 1
     merge_method: merge-batch
     merge_conditions: []
-
-pull_request_rules:
-  - name: BB-BOT-ACCOUNT-NO-GRANT-20261207-1346-D7A1F3
-    conditions:
-      - -closed
-      - -draft
-      - author = mergify-bb
-      - base = main
-      - head = bb-bot-account-no-grant-20261207-1346-d7a1f3
-      - head-repo-full-name = mergify-bb/bb-mergify-last-push-035
-      - repository-full-name = silosec-mergify-org-a/bb-mergify-last-push-035
-      - title = BB-BOT-ACCOUNT-NO-GRANT-20261207-1346-D7A1F3
-    actions:
-      comment:
-        bot_account: mergify-bb
-        message: BB-BOT-ACCOUNT-NO-GRANT-20261207-1346-D7A1F3
