@@ -1,0 +1,1 @@
+[BUGBOUNTY] inert code-scanning canary
