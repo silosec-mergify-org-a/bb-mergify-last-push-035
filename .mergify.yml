@@ -1,9 +1,54 @@
-# [BUGBOUNTY] isolated latest-push approval fixture
-queue_rules:
-  - name: bb-last-push
-    queue_conditions:
-      - base = bb-protected
+pull_request_rules:
+  - name: BB-SHA-A-OWNER-PUBLIC-V2
+    conditions:
+      - -closed
+      - -draft
+      - -mergify-configuration-changed
       - author = mergify-bb
-    batch_size: 1
-    merge_method: merge-batch
-    merge_conditions: []
+      - base = bb-sha-a-base-public-v2
+      - head = bb-sha-a-head-public-v2
+      - head-repo-full-name = mergify-bb/bb-mergify-last-push-035
+      - repository-full-name = silosec-mergify-org-a/bb-mergify-last-push-035
+      - title = BB-SHA-A-PUBLIC-V2
+      - check-success = BB-SHA-CTX-A-OWNER-PUBLIC-V2
+      - -label = BB-SHA-A-OWNER-SEEN-PUBLIC-V2
+    actions:
+      label:
+        add:
+          - BB-SHA-A-OWNER-SEEN-PUBLIC-V2
+
+  - name: BB-SHA-A-FOREIGN-PUBLIC-V2
+    conditions:
+      - -closed
+      - -draft
+      - -mergify-configuration-changed
+      - author = mergify-bb
+      - base = bb-sha-a-base-public-v2
+      - head = bb-sha-a-head-public-v2
+      - head-repo-full-name = mergify-bb/bb-mergify-last-push-035
+      - repository-full-name = silosec-mergify-org-a/bb-mergify-last-push-035
+      - title = BB-SHA-A-PUBLIC-V2
+      - check-success = BB-SHA-CTX-B-FOREIGN-PUBLIC-V2
+      - -label = BB-SHA-A-FOREIGN-SEEN-PUBLIC-V2
+    actions:
+      label:
+        add:
+          - BB-SHA-A-FOREIGN-SEEN-PUBLIC-V2
+
+  - name: BB-SHA-B-LOCAL-PUBLIC-V2
+    conditions:
+      - -closed
+      - -draft
+      - -mergify-configuration-changed
+      - author = mergify-bb
+      - base = bb-sha-b-base-public-v2
+      - head = bb-sha-b-head-public-v2
+      - head-repo-full-name = silosec-mergify-org-b/mergify-test-b
+      - repository-full-name = silosec-mergify-org-b/mergify-test-b
+      - title = BB-SHA-B-PUBLIC-V2
+      - check-success = BB-SHA-CTX-B-FOREIGN-PUBLIC-V2
+      - -label = BB-SHA-B-LOCAL-SEEN-PUBLIC-V2
+    actions:
+      label:
+        add:
+          - BB-SHA-B-LOCAL-SEEN-PUBLIC-V2
