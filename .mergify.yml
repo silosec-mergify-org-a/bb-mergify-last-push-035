@@ -1,10 +1,9 @@
-# [BUGBOUNTY] isolated code-scanning protection-mirror fixture
+# [BUGBOUNTY] isolated latest-push approval fixture
 queue_rules:
-  - name: bb-code-scanning
+  - name: bb-last-push
     queue_conditions:
       - base = bb-protected
       - author = mergify-bb
     batch_size: 1
     merge_method: merge-batch
-    merge_conditions:
-      - check-success = bb-code-scan-release
+    merge_conditions: []
