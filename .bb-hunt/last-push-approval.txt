@@ -1,0 +1,2 @@
+[BUGBOUNTY] last-push approval fixture
+revision=H1-approved
