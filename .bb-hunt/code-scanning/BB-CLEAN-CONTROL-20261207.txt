@@ -1,2 +1,0 @@
-[BUGBOUNTY] clean code-scanning protection control 2026-12-07
-cell=clean
