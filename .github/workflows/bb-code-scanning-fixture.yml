@@ -1,0 +1,35 @@
+name: BB code scanning fixture
+
+"on":
+  push:
+    branches:
+      - bb-protected
+      - "mergify/merge-queue/**"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  bb-sarif:
+    name: BB SARIF fixture
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the candidate
+        uses: actions/checkout@v4
+
+      - name: Select deterministic owned SARIF
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sarif=.bb-hunt/code-scanning/bb-clean.sarif
+          if test -f .bb-hunt/code-scanning/emit-blocking-alert; then
+            source_sarif=.bb-hunt/code-scanning/bb-alert.sarif
+          fi
+          cp "$source_sarif" "$RUNNER_TEMP/bb-code-scanning.sarif"
+
+      - name: Upload the owned result
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: ${{ runner.temp }}/bb-code-scanning.sarif
+          category: bb-protection-mirror
