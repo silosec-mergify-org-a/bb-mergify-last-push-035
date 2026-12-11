@@ -1,0 +1,1 @@
+[BUGBOUNTY] stacked predecessor approval canary 1551a
