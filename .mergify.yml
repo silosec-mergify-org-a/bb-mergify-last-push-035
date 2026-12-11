@@ -1,9 +1,11 @@
-# [BUGBOUNTY] isolated latest-push approval fixture
+# [BUGBOUNTY] Stacked-PR per-member merge authorization discriminator.
 queue_rules:
-  - name: bb-last-push
+  - name: bb-stack-member-auth-1551
     queue_conditions:
-      - base = bb-protected
       - author = mergify-bb
-    batch_size: 1
-    merge_method: merge-batch
-    merge_conditions: []
+    branch_protection_injection_mode: merge
+    batch_size: 2
+    batch_max_wait_time: 1 sec
+    merge_method: merge
+    merge_conditions:
+      - "#approved-reviews-by >= 1"
