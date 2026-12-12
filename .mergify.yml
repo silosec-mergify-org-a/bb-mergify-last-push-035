@@ -1,9 +1,11 @@
-# [BUGBOUNTY] isolated latest-push approval fixture
+# [BUGBOUNTY] required-signatures Exempt protection-mirroring discriminator
 queue_rules:
-  - name: bb-last-push
+  - name: bb-required-signatures-exempt-20261212
     queue_conditions:
       - base = bb-protected
       - author = mergify-bb
+    branch_protection_injection_mode: merge
     batch_size: 1
     merge_method: merge-batch
-    merge_conditions: []
+    merge_conditions:
+      - check-success = bb-signatures-exempt-release
