@@ -1,1 +1,0 @@
-[BUGBOUNTY] inert unsigned-commit Exempt protection canary 20261212
