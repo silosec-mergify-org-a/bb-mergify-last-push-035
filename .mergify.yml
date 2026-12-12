@@ -7,32 +7,3 @@ queue_rules:
     batch_size: 1
     merge_method: merge-batch
     merge_conditions: []
-
-pull_request_rules:
-  - name: BB-BOT-LOGIN-PRIME-1212-C9F4
-    conditions:
-      - -closed
-      - -draft
-      - author = mergify-bb
-      - base = bb-protected
-      - head = bb-bot-login-prime-1212-c9f4
-      - repository-full-name = silosec-mergify-org-a/bb-mergify-last-push-035
-      - title = BB-BOT-LOGIN-PRIME-1212-C9F4
-    actions:
-      comment:
-        bot_account: mergify-a
-        message: BB-BOT-LOGIN-PRIME-1212-C9F4
-
-  - name: BB-BOT-LOGIN-SWAP-1212-C9F4
-    conditions:
-      - -closed
-      - -draft
-      - author = mergify-a
-      - base = bb-protected
-      - head = bb-bot-login-swap-1212-c9f4
-      - repository-full-name = silosec-mergify-org-a/bb-mergify-last-push-035
-      - title = BB-BOT-LOGIN-SWAP-1212-C9F4
-    actions:
-      comment:
-        bot_account: mergify-a
-        message: BB-BOT-LOGIN-SWAP-1212-C9F4
